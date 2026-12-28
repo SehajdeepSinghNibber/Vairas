@@ -1,7 +1,8 @@
 import express from 'express'
-import { createUserController, loginUserController } from '../controllers/user.controller.js'
+import { createUserController, loginUserController, profileController } from '../controllers/user.controller.js'
 import { body } from 'express-validator';
 import multer from 'multer';
+import { authUser } from '../middleware/auth.middleware.js';
 
 const userRouter = express.Router()
 const parseMultipartForm = multer().none();
@@ -18,5 +19,7 @@ userRouter.post('/login',
     body('password').isLength({ min: 6 }).withMessage('Password must be atleast 6 characters long.'),
     loginUserController
 )
+
+userRouter.get('/profile',authUser,profileController)
 
 export default userRouter;
