@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
-import bcrypt from bcrypt
-import jwt from 'jsonwebtoken'
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 import { config } from "../config/config.js"
 
 const userSchema = new Schema({
@@ -22,7 +22,7 @@ const userSchema = new Schema({
     timestamps: true
 })
 
-userSchema.statics.hashPaassword = async function (password) {
+userSchema.statics.hashPassword = async function (password) {
     return await bcrypt.hash(password, 10);  
 }
 
