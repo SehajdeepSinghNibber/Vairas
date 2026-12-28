@@ -32,7 +32,7 @@ userSchema.methods.isValidPassword = async function (password) {
 
 userSchema.methods.generateJWT = async function () {
     return await jwt.sign({email: this.email}, config.JWT_SECRET,{
-        expiresIn: "7d"
+        expiresIn: "24h"
     });
 }
 

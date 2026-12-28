@@ -1,5 +1,5 @@
 import express from 'express'
-import { createUserController, loginUserController, profileController } from '../controllers/user.controller.js'
+import { createUserController, loginUserController, profileController, logoutUserController } from '../controllers/user.controller.js'
 import { body } from 'express-validator';
 import multer from 'multer';
 import { authUser } from '../middleware/auth.middleware.js';
@@ -21,5 +21,7 @@ userRouter.post('/login',
 )
 
 userRouter.get('/profile',authUser,profileController)
+
+userRouter.get('/logout',authUser,logoutUserController)
 
 export default userRouter;
