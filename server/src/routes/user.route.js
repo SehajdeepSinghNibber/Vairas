@@ -1,5 +1,5 @@
 import express from 'express'
-import { createUserController } from '../controllers/user.controller.js'
+import { createUserController, loginUserController } from '../controllers/user.controller.js'
 import { body } from 'express-validator';
 import multer from 'multer';
 
@@ -12,5 +12,11 @@ userRouter.post('/register',
     body('password').isLength({ min: 6 }).withMessage('Password must be atleast 6 characters long.'),
     createUserController);
 
+userRouter.post('/login',
+    parseMultipartForm,
+    body('email').isEmail().withMessage('Email must be a valid email address.'),
+    body('password').isLength({ min: 6 }).withMessage('Password must be atleast 6 characters long.'),
+    loginUserController
+)
 
 export default userRouter;
